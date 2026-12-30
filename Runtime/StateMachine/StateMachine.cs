@@ -7,7 +7,7 @@ namespace Patterns
     public class StateMachine {
         StateNode currentNode;
         readonly Dictionary<IState, StateNode> nodes = new(); // keyed by instance so two states of the same class stay distinct
-        readonly HashSet<Transition> anyTransitions = new();
+        readonly List<Transition> anyTransitions = new(); // checked in the order they were added
         
         public IState CurrentState => currentNode?.State;
 
@@ -94,11 +94,11 @@ namespace Patterns
         
         class StateNode {
             public IState State { get; }
-            public HashSet<Transition> Transitions { get; }
+            public List<Transition> Transitions { get; } // checked in the order they were added
 
             public StateNode(IState state) {
                 State = state;
-                Transitions = new HashSet<Transition>();
+                Transitions = new List<Transition>();
             }
 
             public void AddTransition<T>(IState to, T predicate) {
